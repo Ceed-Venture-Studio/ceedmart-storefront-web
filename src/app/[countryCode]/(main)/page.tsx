@@ -15,7 +15,7 @@ import {
   WHOLEFOODS_COLLECTION_IDS,
 } from "@lib/data/store-config"
 import BannerSlot from "@modules/banners/components/banner-slot"
-import BulkHero from "@modules/home/components/bulk-hero"
+import HomeHero from "@modules/home/components/home-hero"
 import SectionGrid from "@modules/home/components/section-grid"
 import BulkExplainer from "@modules/home/components/bulk-explainer"
 import SolarFeature from "@modules/home/components/solar-feature"
@@ -111,17 +111,9 @@ export default async function Home(props: Props) {
 
   return (
     <div className="w-full flex flex-col">
-      {/* Campaign hero from admin → Banners, above the bulk hero rather than
-          instead of it, so the search bar and service promises stay. Each
-          renders nothing when its slot has no active banner. */}
-      <BannerSlot slot="home_hero_mobile" priority className="small:hidden" />
-      <BannerSlot
-        slot="home_hero_desktop"
-        priority
-        className="hidden small:block"
-      />
-
-      <BulkHero />
+      {/* Carousel of active Home Hero banners (admin → Banners), or the
+          built-in bulk hero when none is active. */}
+      <HomeHero />
 
       <div className="content-container flex flex-col gap-14 small:gap-20 py-12 small:py-20">
         {/* Merchandising slots retained so admin can still run campaigns
