@@ -1,3 +1,4 @@
+import { canonical, listingDescription, pageTitle } from "@lib/seo/copy"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 
@@ -58,12 +59,21 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     notFound()
   }
 
-  const metadata = {
-    title: `${collection.title} | CeedMart`,
-    description: `${collection.title} collection`,
-  } as Metadata
+  const title = pageTitle(collection.title)
+  const description = listingDescription(
+    params.handle,
+    collection.title,
+    (collection.metadata as any)?.description
+  )
 
-  return metadata
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: canonical(`/collections/${params.handle}`, params.countryCode),
+    },
+    openGraph: { title, description },
+  }
 }
 
 export default async function CollectionPage(props: Props) {

@@ -1,3 +1,4 @@
+import { canonical } from "@lib/seo/copy"
 import { Metadata } from "next"
 
 import { listProducts } from "@lib/data/products"
@@ -24,9 +25,10 @@ import { listListingPolicies } from "@lib/data/listing-policy"
 import { targetsFromProducts } from "@lib/util/fulfilment-groups"
 
 export const metadata: Metadata = {
+  alternates: { canonical: canonical("") },
   title: "CeedMart — Wholesale & Bulk Supply in Nigeria",
   description:
-    "Buy foods, groceries, solar, power, CCTV and computer accessories in bulk. Unit prices drop as your order grows. Free delivery in Lagos & Port Harcourt.",
+    "Buy foods, groceries, solar, power, CCTV and computer accessories in bulk. Unit prices drop as your order grows. Free delivery over ₦30,000 in Port Harcourt, Uyo & Lagos.",
 }
 
 type Props = {

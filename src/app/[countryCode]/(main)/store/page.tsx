@@ -1,3 +1,4 @@
+import { canonical } from "@lib/seo/copy"
 import { Metadata } from "next"
 import { Suspense } from "react"
 
@@ -19,6 +20,7 @@ import { listListingPolicies } from "@lib/data/listing-policy"
 import { targetsFromProducts } from "@lib/util/fulfilment-groups"
 
 export const metadata: Metadata = {
+  alternates: { canonical: canonical("/store") },
   title: "Store | CeedMart",
   description:
     "Shop whole foods, electronics, solar systems, patio furniture and more at great prices on CeedMart.",
@@ -132,6 +134,11 @@ export default async function StorePage(props: Params) {
 
   return (
     <div className="content-container py-6 flex flex-col gap-2">
+      {/* The page's visible headings start at the banners; search engines
+          and screen readers still need one H1 saying what the page is. */}
+      <h1 className="sr-only">
+        Shop foodstuff, groceries, solar, CCTV and computers in bulk
+      </h1>
       <AdBanner />
 
       <div className="my-4">

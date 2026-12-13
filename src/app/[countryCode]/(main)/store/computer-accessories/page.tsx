@@ -1,3 +1,4 @@
+import { canonical } from "@lib/seo/copy"
 import { Metadata } from "next"
 import { Suspense } from "react"
 
@@ -18,6 +19,7 @@ import { targetsFromProducts } from "@lib/util/fulfilment-groups"
 import PromoBannerCarousel from "@modules/banners/components/promo-banner-carousel"
 
 export const metadata: Metadata = {
+  alternates: { canonical: canonical("/store/computer-accessories") },
   title: "Computer & Accessories | CeedMart",
   description:
     "Laptops, monitors, keyboards, peripherals and productivity accessories at great prices on CeedMart.",
