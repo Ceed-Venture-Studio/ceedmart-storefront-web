@@ -1,3 +1,4 @@
+import { canonical } from "@lib/seo/copy"
 import { Metadata } from "next"
 import { Suspense } from "react"
 
@@ -21,6 +22,7 @@ import { targetsFromProducts } from "@lib/util/fulfilment-groups"
 import PromoBannerCarousel from "@modules/banners/components/promo-banner-carousel"
 
 export const metadata: Metadata = {
+  alternates: { canonical: canonical("/store/wholefoods") },
   title: "Whole Foods | CeedMart",
   description:
     "Wholesale fresh groceries, organic produce & bulk food supplies at CeedMart.",

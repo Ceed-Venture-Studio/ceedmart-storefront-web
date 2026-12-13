@@ -1,10 +1,12 @@
+import { canonical } from "@lib/seo/copy"
 import { Metadata } from "next"
 import SolarAssistantView from "@modules/solar/templates/solar-assistant-view"
 
 export const metadata: Metadata = {
-  title: "Solar Estimates",
+  alternates: { canonical: canonical("/solar") },
+  title: "Free Solar Estimate | CeedMart",
   description:
-    "Tell us what you want to power and we'll size a solar inverter, battery, and panel bundle for you.",
+    "Tell us what you want to power and get a free solar estimate: inverter, battery and panel bundle sized for your home or business in Nigeria.",
 }
 
 export default function SolarPage() {

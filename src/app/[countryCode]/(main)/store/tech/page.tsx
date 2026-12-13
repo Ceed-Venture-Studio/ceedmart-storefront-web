@@ -1,3 +1,4 @@
+import { canonical } from "@lib/seo/copy"
 import { Metadata } from "next"
 import { Suspense } from "react"
 
@@ -31,6 +32,7 @@ import PromoBannerCarousel from "@modules/banners/components/promo-banner-carous
 // (including the footer's) now land here instead.
 
 export const metadata: Metadata = {
+  alternates: { canonical: canonical("/store/tech") },
   title: "Technology | CeedMart",
   description:
     "Solar systems, inverters and batteries, CCTV and access control, laptops and computer accessories at CeedMart.",

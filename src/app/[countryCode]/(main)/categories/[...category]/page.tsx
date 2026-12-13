@@ -1,3 +1,4 @@
+import { canonical, listingDescription, pageTitle } from "@lib/seo/copy"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 
@@ -48,16 +49,24 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   try {
     const productCategory = await getCategoryByHandle(params.category)
 
-    const title = productCategory.name + " | CeedMart"
-
-    const description = productCategory.description ?? `${title} category.`
+    const handle = params.category[params.category.length - 1]
+    const title = pageTitle(productCategory.name)
+    const description = listingDescription(
+      handle,
+      productCategory.name,
+      productCategory.description
+    )
 
     return {
-      title: `${title} | CeedMart`,
+      title,
       description,
       alternates: {
-        canonical: `${params.category.join("/")}`,
+        canonical: canonical(
+          `/categories/${params.category.join("/")}`,
+          params.countryCode
+        ),
       },
+      openGraph: { title, description },
     }
   } catch (error) {
     notFound()

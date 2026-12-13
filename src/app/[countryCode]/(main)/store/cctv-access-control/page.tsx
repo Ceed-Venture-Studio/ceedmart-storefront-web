@@ -1,3 +1,4 @@
+import { canonical } from "@lib/seo/copy"
 import { Metadata } from "next"
 import { Suspense } from "react"
 
@@ -18,6 +19,7 @@ import { targetsFromProducts } from "@lib/util/fulfilment-groups"
 import PromoBannerCarousel from "@modules/banners/components/promo-banner-carousel"
 
 export const metadata: Metadata = {
+  alternates: { canonical: canonical("/store/cctv-access-control") },
   title: "CCTV & Access Control | CeedMart",
   description:
     "CCTV cameras, DVRs, biometric readers and access-control systems. Keep your home or business safe at great prices on CeedMart.",
