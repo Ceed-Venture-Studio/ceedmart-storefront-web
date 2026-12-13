@@ -294,7 +294,7 @@ export default async function Footer() {
         {/* Bottom strip */}
         <div className="flex flex-col md:flex-row gap-3 md:items-center md:justify-between py-6 border-t border-grey-20 text-ui-fg-muted">
           <Text className="txt-compact-small">
-            © {new Date().getFullYear()} CeedMart. All rights reserved.
+            © {new Date().getFullYear()} CeedMart General Merchandise. All rights reserved.
           </Text>
           <div className="text-xs text-grey-50">
             Free delivery in Port Harcourt, Uyo & Lagos on orders over ₦30,000

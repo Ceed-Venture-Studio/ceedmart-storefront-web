@@ -237,7 +237,7 @@ const SideMenu = ({
                         ))}
                       </ul>
                       <Text className="flex justify-between txt-compact-small">
-                        © {new Date().getFullYear()} CeedMart. All rights
+                        © {new Date().getFullYear()} CeedMart General Merchandise. All rights
                         reserved.
                       </Text>
                     </div>

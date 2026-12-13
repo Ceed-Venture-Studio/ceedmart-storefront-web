@@ -9,6 +9,14 @@ import { getPreorderOffer } from "@lib/data/preorder"
 import { listListingPolicies } from "@lib/data/listing-policy"
 import { policyForProduct, targetsFromProducts } from "@lib/util/fulfilment-groups"
 import { HttpTypes } from "@medusajs/types"
+import { TrackViewItem } from "@lib/analytics/components"
+import { toGaItem } from "@lib/analytics/events"
+import {
+  jsonLdString,
+  metaDescription,
+  productJsonLd,
+  productUrl,
+} from "@lib/analytics/product-seo"
 
 type Props = {
   params: Promise<{ countryCode: string; handle: string }>
@@ -92,12 +100,15 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     notFound()
   }
 
+  const description = metaDescription(product)
   return {
     title: `${product.title} | CeedMart`,
-    description: `${product.title}`,
+    description,
+    alternates: { canonical: productUrl(product.handle!, params.countryCode) },
     openGraph: {
       title: `${product.title} | CeedMart`,
-      description: `${product.title}`,
+      description,
+      url: productUrl(product.handle!, params.countryCode),
       images: product.thumbnail ? [product.thumbnail] : [],
     },
   }
@@ -157,14 +168,28 @@ export default async function ProductPage(props: Props) {
     <PreorderNotice label={policy?.label} />
   )
 
+  // Google: product rich results (price, stock) and the GA4 view_item event.
+  const viewedVariant =
+    pricedProduct.variants?.find((v) => v.id === selectedVariantId) ??
+    pricedProduct.variants?.[0]
+
   return (
-    <ProductTemplate
-      product={pricedProduct}
-      region={region}
-      countryCode={params.countryCode}
-      images={images}
-      policy={policy}
-      preorderPanel={preorderPanel}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdString(productJsonLd(pricedProduct, params.countryCode)),
+        }}
+      />
+      <TrackViewItem item={toGaItem(pricedProduct as any, viewedVariant as any)} />
+      <ProductTemplate
+        product={pricedProduct}
+        region={region}
+        countryCode={params.countryCode}
+        images={images}
+        policy={policy}
+        preorderPanel={preorderPanel}
+      />
+    </>
   )
 }

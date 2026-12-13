@@ -185,13 +185,23 @@ export async function middleware(request: NextRequest) {
     return next
   }
 
-  // if one of the country codes is in the url and the cache id is not set, set the cache id and redirect
+  // Country code in the URL but no cache id yet: serve the page now and set
+  // the cookie on the same response.
+  //
+  // This used to answer with a 307 to the same URL carrying Set-Cookie.
+  // Browsers keep the cookie and land on the page, but a client that does
+  // not store cookies — Googlebot, AdsBot (Google's landing-page check for
+  // ads), link previews — got the same redirect forever and never saw a
+  // page. The id is also put on this request's cookies so the render that
+  // follows tags its caches exactly as later requests will.
   if (urlHasCountryCode && !cacheIdCookie) {
-    response.cookies.set("_medusa_cache_id", cacheId, {
+    request.cookies.set("_medusa_cache_id", cacheId)
+    const next = NextResponse.next({ request: { headers: request.headers } })
+    next.cookies.set("_medusa_cache_id", cacheId, {
       maxAge: 60 * 60 * 24,
     })
-    setRefCookie(response)
-    return response
+    setRefCookie(next)
+    return next
   }
 
   const redirectPath =
@@ -216,6 +226,8 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!api|_next/static|_next/image|favicon.ico|images|assets|png|svg|jpg|jpeg|gif|webp).*)",
+    // robots.txt and sitemap.xml are served from the site root for Google;
+    // without these exclusions they were redirected into /ng/… and 404'd.
+    "/((?!api|_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|images|assets|png|svg|jpg|jpeg|gif|webp).*)",
   ],
 }
