@@ -15,7 +15,7 @@ type WebLocationMap = {
   locations: { id: string; sales_channel_id: string; province?: string | null }[]
 }
 
-const getWebLocationMap = async (): Promise<WebLocationMap | null> => {
+export const getWebLocationMap = async (): Promise<WebLocationMap | null> => {
   try {
     return await sdk.client.fetch<WebLocationMap>("/store/web-locations", {
       method: "GET",

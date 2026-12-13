@@ -1,5 +1,6 @@
 "use client"
 
+import { toGaItem, trackAddToCart } from "@lib/analytics/events"
 import { addToCart } from "@lib/data/cart"
 import { useIntersection } from "@lib/hooks/use-in-view"
 import { getProductPrice } from "@lib/util/get-product-price"
@@ -154,6 +155,7 @@ export default function ProductDetailView({
       quantity,
       countryCode,
     })
+    trackAddToCart(toGaItem(product as any, selectedVariant as any, quantity))
     setIsAdding(false)
   }
 

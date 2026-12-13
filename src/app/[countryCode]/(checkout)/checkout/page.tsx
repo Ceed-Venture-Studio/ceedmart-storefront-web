@@ -1,3 +1,5 @@
+import { TrackBeginCheckout } from "@lib/analytics/components"
+import { linesToGaItems } from "@lib/analytics/order-items"
 import { retrieveCart } from "@lib/data/cart"
 import { retrieveCustomer } from "@lib/data/customer"
 import PaymentWrapper from "@modules/checkout/components/payment-wrapper"
@@ -25,6 +27,7 @@ export default async function Checkout() {
         <CheckoutForm cart={cart} customer={customer} />
       </PaymentWrapper>
       <CheckoutSummary cart={cart} />
+      <TrackBeginCheckout items={linesToGaItems(cart.items as any)} value={cart.total ?? undefined} />
     </div>
   )
 }

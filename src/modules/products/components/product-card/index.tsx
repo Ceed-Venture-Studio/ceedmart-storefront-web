@@ -1,5 +1,6 @@
 "use client"
 
+import { toGaItem, trackAddToCart } from "@lib/analytics/events"
 import { HttpTypes } from "@medusajs/types"
 import { clx } from "@medusajs/ui"
 import { isEqual } from "lodash"
@@ -209,6 +210,7 @@ export default function ProductCard({
     startTransition(async () => {
       try {
         const cart = await addToCart({ variantId, quantity: 1, countryCode })
+        trackAddToCart(toGaItem(product as any, selectedVariant as any, 1))
         const li = cart?.items?.find((i: any) => i.variant_id === variantId)
         if (li) {
           setLinesByVariant((prev) => ({

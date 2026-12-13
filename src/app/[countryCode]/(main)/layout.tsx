@@ -3,7 +3,7 @@ import { Suspense } from "react"
 
 import { listCartOptions, retrieveCart } from "@lib/data/cart"
 import { retrieveCustomer } from "@lib/data/customer"
-import { getBaseURL } from "@lib/util/env"
+import { SITE_URL } from "@lib/analytics/config"
 import { StoreCartShippingOption } from "@medusajs/types"
 import CartMismatchBanner from "@modules/layout/components/cart-mismatch-banner"
 import Footer from "@modules/layout/templates/footer"
@@ -14,7 +14,7 @@ import FreeShippingPriceNudge from "@modules/shipping/components/free-shipping-p
 import LocationPicker from "@modules/layout/components/location-picker"
 
 export const metadata: Metadata = {
-  metadataBase: new URL(getBaseURL()),
+  metadataBase: new URL(SITE_URL),
 }
 
 export default async function PageLayout(props: { children: React.ReactNode }) {

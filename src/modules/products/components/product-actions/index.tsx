@@ -1,5 +1,6 @@
 "use client"
 
+import { toGaItem, trackAddToCart } from "@lib/analytics/events"
 import { addToCart } from "@lib/data/cart"
 import { useIntersection } from "@lib/hooks/use-in-view"
 import { HttpTypes } from "@medusajs/types"
@@ -131,6 +132,7 @@ export default function ProductActions({
       quantity: 1,
       countryCode,
     })
+    trackAddToCart(toGaItem(product as any, selectedVariant as any, 1))
 
     setIsAdding(false)
   }
