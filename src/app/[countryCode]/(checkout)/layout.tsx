@@ -46,7 +46,7 @@ export default function CheckoutLayout({
       <div className="relative" data-testid="checkout-container">{children}</div>
       <div className="py-4 w-full flex items-center justify-center">
         <span className="txt-compact-small text-ui-fg-muted">
-          © {new Date().getFullYear()} CeedMart. All rights reserved.
+          © {new Date().getFullYear()} CeedMart General Merchandise. All rights reserved.
         </span>
       </div>
     </div>
