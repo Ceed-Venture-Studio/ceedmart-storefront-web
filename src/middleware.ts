@@ -107,6 +107,15 @@ async function getCountryCode(
  * Middleware to handle region selection and onboarding status.
  */
 export async function middleware(request: NextRequest) {
+  // www.ceedmart.com is mapped to the same service and used to serve a full
+  // second copy of the shop. One permanent redirect to the bare domain keeps
+  // every link, ad click and search signal on a single host.
+  const host = request.headers.get("host")?.toLowerCase() ?? ""
+  if (host.startsWith("www.")) {
+    const url = new URL(request.nextUrl.pathname + request.nextUrl.search, `https://${host.slice(4)}`)
+    return NextResponse.redirect(url, 301)
+  }
+
   let redirectUrl = request.nextUrl.href
 
   let response = NextResponse.redirect(redirectUrl, 307)
