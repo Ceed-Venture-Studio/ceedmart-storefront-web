@@ -3,6 +3,7 @@ import { listAllProducts } from "@lib/analytics/catalog"
 import { DEFAULT_COUNTRY, SITE_URL } from "@lib/analytics/config"
 import { listCategories } from "@lib/data/categories"
 import { listCollections } from "@lib/data/collections"
+import { GUIDES } from "@lib/seo/landing-pages"
 
 // Served at /sitemap.xml (excluded from the country-code middleware).
 // Rebuilt at most hourly; a backend hiccup yields the static pages rather
@@ -17,6 +18,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: base, lastModified: now, changeFrequency: "daily", priority: 1 },
     { url: `${base}/store`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${base}/store/wholefoods`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
+    ...["tech", "groceries", "cctv-access-control", "computer-accessories", "power-solutions", "solar-energy-power", "patio-furniture"].map(
+      (d) => ({ url: `${base}/store/${d}`, lastModified: now, changeFrequency: "daily" as const, priority: 0.85 })
+    ),
+    ...GUIDES.map((g) => ({ url: `${base}/guides/${g.slug}`, lastModified: now, changeFrequency: "daily" as const, priority: 0.8 })),
     { url: `${base}/solar`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${base}/careers`, changeFrequency: "weekly", priority: 0.3 },
   ]

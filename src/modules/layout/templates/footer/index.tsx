@@ -1,3 +1,4 @@
+import { GUIDES } from "@lib/seo/landing-pages"
 import Image from "next/image"
 
 import { listCategories } from "@lib/data/categories"
@@ -290,6 +291,17 @@ export default async function Footer() {
             </Column>
           </div>
         </div>
+
+        {/* Guides — internal links so search engines find the guide pages
+            from every page of the shop (lib/seo/landing-pages). */}
+        <nav aria-label="Buying guides" className="flex flex-wrap items-baseline gap-x-4 gap-y-2 py-5 border-t border-grey-20 text-xs">
+          <span className="font-semibold text-grey-60">Buying guides:</span>
+          {GUIDES.map((g) => (
+            <LocalizedClientLink key={g.slug} href={`/guides/${g.slug}`} className="text-grey-50 hover:text-ceedmart-navy">
+              {g.h1}
+            </LocalizedClientLink>
+          ))}
+        </nav>
 
         {/* Bottom strip */}
         <div className="flex flex-col md:flex-row gap-3 md:items-center md:justify-between py-6 border-t border-grey-20 text-ui-fg-muted">
