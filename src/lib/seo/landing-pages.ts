@@ -42,6 +42,13 @@ export type Guide = {
   whatsappText: string
   faqs: (s: GuideStats) => { q: string; a: string }[]
   related: string[]
+  /** The home-page card. */
+  card: {
+    eyebrow: string
+    title: string
+    blurb: string
+    tone: "food" | "solar" | "security"
+  }
 }
 
 export const naira = (n: number) => `₦${Math.round(n).toLocaleString("en-NG")}`
@@ -88,6 +95,12 @@ export const GUIDES: Guide[] = [
       },
     ],
     related: ["foodstuff-delivery-port-harcourt", "foodstuff-supplier-uyo"],
+    card: {
+      eyebrow: "Price guide",
+      title: "Rice prices in Port Harcourt",
+      blurb: "Every brand and bag size with today's price.",
+      tone: "food",
+    },
   },
   {
     slug: "foodstuff-delivery-port-harcourt",
@@ -125,6 +138,12 @@ export const GUIDES: Guide[] = [
       },
     ],
     related: ["rice-price-port-harcourt", "foodstuff-supplier-uyo"],
+    card: {
+      eyebrow: "Same-day delivery",
+      title: "Foodstuff delivery in PH",
+      blurb: "Staples, fish and more, with same-day delivery.",
+      tone: "food",
+    },
   },
   {
     slug: "foodstuff-supplier-uyo",
@@ -166,6 +185,12 @@ export const GUIDES: Guide[] = [
       },
     ],
     related: ["foodstuff-delivery-port-harcourt", "rice-price-port-harcourt"],
+    card: {
+      eyebrow: "Next-day delivery",
+      title: "Foodstuff supplier in Uyo",
+      blurb: "Bulk prices for homes, restaurants and caterers.",
+      tone: "food",
+    },
   },
   {
     slug: "solar-cctv-camera-price-nigeria",
@@ -203,6 +228,12 @@ export const GUIDES: Guide[] = [
       },
     ],
     related: ["solar-system-price-nigeria"],
+    card: {
+      eyebrow: "Price guide",
+      title: "Solar CCTV camera prices",
+      blurb: "4G and WiFi cameras that run without NEPA.",
+      tone: "security",
+    },
   },
   {
     slug: "solar-system-price-nigeria",
@@ -235,6 +266,12 @@ export const GUIDES: Guide[] = [
       },
     ],
     related: ["solar-cctv-camera-price-nigeria"],
+    card: {
+      eyebrow: "Price guide",
+      title: "Solar system prices",
+      blurb: "Home and business packages, plus a free estimate.",
+      tone: "solar",
+    },
   },
 ]
 

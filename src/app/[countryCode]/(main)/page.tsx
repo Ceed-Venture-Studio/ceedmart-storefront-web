@@ -21,6 +21,7 @@ import SectionGrid from "@modules/home/components/section-grid"
 import BulkExplainer from "@modules/home/components/bulk-explainer"
 import SolarFeature from "@modules/home/components/solar-feature"
 import ProductCarousel from "@modules/home/components/product-carousel"
+import BuyingGuides from "@modules/home/components/buying-guides"
 import { listListingPolicies } from "@lib/data/listing-policy"
 import { targetsFromProducts } from "@lib/util/fulfilment-groups"
 
@@ -166,6 +167,8 @@ export default async function Home(props: Props) {
             compact
           />
         )}
+
+        <BuyingGuides />
 
         <SolarFeature />
       </div>
