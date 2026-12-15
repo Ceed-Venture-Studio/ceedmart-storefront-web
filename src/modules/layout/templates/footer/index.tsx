@@ -309,7 +309,7 @@ export default async function Footer() {
             © {new Date().getFullYear()} CeedMart General Merchandise. All rights reserved.
           </Text>
           <div className="text-xs text-grey-50">
-            Free delivery in Port Harcourt, Uyo & Lagos on orders over ₦30,000
+            Delivery in Port Harcourt, Uyo & Lagos
           </div>
         </div>
       </div>

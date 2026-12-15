@@ -27,9 +27,6 @@ export const DELIVERY_LOCATIONS: DeliveryLocation[] = [
 /** Cookie name — readable by both the client picker and server components. */
 export const DELIVERY_LOCATION_COOKIE = "ceedmart_delivery_location"
 
-/** Orders at or above this subtotal (in naira) ship free. */
-export const FREE_DELIVERY_THRESHOLD_NGN = 30_000
-
 /** Support line. Same number already used by careers, order help and solar. */
 export const SUPPORT_WHATSAPP_NUMBER = "2347087502195"
 

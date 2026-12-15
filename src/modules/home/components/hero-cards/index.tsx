@@ -2,7 +2,7 @@ import type { ReactElement } from "react"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import type { HeroCard, HeroCardIcon } from "../../../../types/banner"
 
-// The row of cards under the home hero — free delivery, support, … —
+// The row of cards under the home hero — support, pre-orders, … —
 // edited in admin → Banners → Home hero cards (0–4 cards).
 
 const stroke = {

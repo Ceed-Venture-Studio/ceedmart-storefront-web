@@ -137,12 +137,6 @@ export default function Shipping() {
           (Length×Width×Height), and the specific delivery zone.
         </li>
         <li>
-          <strong>Free Delivery:</strong> Standard delivery is free for orders
-          of ₦30,000 or more (before delivery fees) delivered within Port
-          Harcourt, Uyo, or Lagos. This does not apply to bulk/tonnage orders,
-          whose freight is quoted under the next paragraph.
-        </li>
-        <li>
           <strong>Bulk/Wholesale Logistics:</strong> Shipping fees calculated
           online for bulk/tonnage items (e.g., multiple metric tons of grain or
           commercial quantities of furniture) are provisional. Final freight

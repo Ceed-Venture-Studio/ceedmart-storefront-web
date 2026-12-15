@@ -5,12 +5,12 @@ import { DEFAULT_COUNTRY } from "@lib/analytics/config"
 // Medusa holds no descriptions for categories or collections, and the old
 // fallback ("Whole Foods collection") is what Google showed under every
 // listing. Descriptions here only claim what the shop actually offers:
-// free delivery over ₦30,000 in Port Harcourt, Uyo and Lagos (footer),
-// same-day in Port Harcourt (lib/data/delivery-locations). Keep them under
+// delivery in Port Harcourt, Uyo and Lagos (footer), same-day in
+// Port Harcourt (lib/data/delivery-locations). Keep them under
 // ~155 characters so Google doesn't cut them off.
 
 const BRAND = "CeedMart"
-const DELIVERY = "Free delivery over ₦30,000 in Port Harcourt, Uyo & Lagos."
+const DELIVERY = "Delivery in Port Harcourt, Uyo & Lagos."
 
 /**
  * A site-relative canonical path. The root layout sets metadataBase, so

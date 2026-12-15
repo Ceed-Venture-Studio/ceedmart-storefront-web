@@ -1,5 +1,4 @@
 import {
-  FREE_DELIVERY_THRESHOLD_NGN,
   SUPPORT_WHATSAPP_URL,
 } from "@lib/data/delivery-locations"
 import type { HeroCard } from "../../../../types/banner"
@@ -10,13 +9,6 @@ import type { HeroCard } from "../../../../types/banner"
  * (lib/banner/hero-cards) and serves them until someone saves a list.
  */
 export const DEFAULT_HERO_CARDS: HeroCard[] = [
-  {
-    icon: "delivery",
-    title: `Free delivery over ₦${FREE_DELIVERY_THRESHOLD_NGN.toLocaleString("en-NG")}`,
-    body: "No delivery charge on qualifying orders.",
-    link_url: null,
-    accent_color: null,
-  },
   {
     icon: "support",
     title: "24/7 support",

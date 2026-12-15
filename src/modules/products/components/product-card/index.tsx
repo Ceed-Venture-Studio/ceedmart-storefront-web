@@ -376,7 +376,7 @@ export default function ProductCard({
 
         {!compact && (
           <p className="text-xs text-grey-60">
-            {deliveryMsg ?? "Free delivery in Lagos & Port Harcourt"}
+            {deliveryMsg ?? "Delivery in Lagos & Port Harcourt"}
           </p>
         )}
 

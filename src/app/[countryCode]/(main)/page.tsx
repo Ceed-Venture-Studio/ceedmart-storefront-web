@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   alternates: { canonical: canonical("") },
   title: "CeedMart — Wholesale & Bulk Supply in Nigeria",
   description:
-    "Buy foods, groceries, solar, power, CCTV and computer accessories in bulk. Unit prices drop as your order grows. Free delivery over ₦30,000 in Port Harcourt, Uyo & Lagos.",
+    "Buy foods, groceries, solar, power, CCTV and computer accessories in bulk. Unit prices drop as your order grows. Delivery in Port Harcourt, Uyo & Lagos.",
 }
 
 type Props = {

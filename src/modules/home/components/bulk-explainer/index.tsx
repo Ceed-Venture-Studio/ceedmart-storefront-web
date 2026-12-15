@@ -22,7 +22,7 @@ const STEPS = [
   {
     n: "3",
     title: "We deliver",
-    body: "Free delivery across Lagos and Port Harcourt. Nationwide by arrangement.",
+    body: "Delivery across Port Harcourt, Uyo and Lagos. Nationwide by arrangement.",
   },
 ]
 
