@@ -1,4 +1,3 @@
-import { FREE_DELIVERY_THRESHOLD_NGN } from "@lib/data/delivery-locations"
 
 // Guide pages for searches people make when they're ready to buy ("bag of rice
 // price in port harcourt", "solar cctv camera price"). Served at
@@ -53,7 +52,6 @@ export type Guide = {
 
 export const naira = (n: number) => `₦${Math.round(n).toLocaleString("en-NG")}`
 
-const FREE = naira(FREE_DELIVERY_THRESHOLD_NGN)
 const FOOD_PRICE_NOTE =
   "Prices come from our live catalog for your delivery city — Port Harcourt and Uyo unless you've chosen another. Lagos prices can differ; pick Lagos as your delivery city to see them."
 const TECH_PRICE_NOTE = "Prices are pulled from our live catalog and include the item only."
@@ -67,7 +65,7 @@ export const GUIDES: Guide[] = [
     h1: "Bag of rice price in Port Harcourt",
     intro: [
       "Here is what a bag of rice costs on CeedMart today, brand by brand and size by size. The table updates from our catalog, so the prices you see are the prices you pay at checkout.",
-      `We deliver rice the same day in Port Harcourt and the next day in Uyo. Delivery is free on orders over ${FREE}.`,
+      `We deliver rice the same day in Port Harcourt and the next day in Uyo.`,
     ],
     categories: ["grains-staples"],
     titleIncludes: ["rice"],
@@ -83,7 +81,7 @@ export const GUIDES: Guide[] = [
       },
       {
         q: "Do you deliver rice in Port Harcourt?",
-        a: `Yes. Orders in Port Harcourt can be delivered the same day, and delivery is free on orders over ${FREE}.`,
+        a: `Yes. Orders in Port Harcourt can be delivered the same day.`,
       },
       {
         q: "Can I order rice in bulk?",
@@ -94,7 +92,7 @@ export const GUIDES: Guide[] = [
         a: "Yes. Tap the WhatsApp button on this page and tell us the brand, size and quantity you want.",
       },
     ],
-    related: ["foodstuff-delivery-port-harcourt", "foodstuff-supplier-uyo"],
+    related: ["foodstuff-delivery-port-harcourt", "foodstuff-supplier-port-harcourt"],
     card: {
       eyebrow: "Price guide",
       title: "Rice prices in Port Harcourt",
@@ -106,11 +104,11 @@ export const GUIDES: Guide[] = [
     slug: "foodstuff-delivery-port-harcourt",
     title: "Foodstuff Delivery in Port Harcourt — Same Day | CeedMart",
     description:
-      "Order foodstuff online in Port Harcourt: rice, garri, beans, fish, crayfish and more at bulk prices. Same-day delivery, free over ₦30,000.",
+      "Order foodstuff online in Port Harcourt: rice, garri, beans, fish, crayfish and more at bulk prices. Same-day delivery.",
     h1: "Foodstuff delivery in Port Harcourt",
     intro: [
       "Buy your foodstuff online and have it delivered the same day anywhere we deliver in Port Harcourt. Rice, garri, beans, semovita, dry and frozen fish, crayfish, chicken and more, with bigger savings on bigger packs.",
-      `Delivery is free on orders over ${FREE}. Order on the website or send us your list on WhatsApp.`,
+      "Order on the website or send us your list on WhatsApp.",
     ],
     categories: ["grains-staples", "proteins-seafood", "oils-condiments", "soups-spices"],
     tableHeading: "Foodstuff prices today",
@@ -126,7 +124,7 @@ export const GUIDES: Guide[] = [
       },
       {
         q: "How much is delivery?",
-        a: `Delivery is free on orders over ${FREE}. Below that, the delivery fee is shown at checkout before you pay.`,
+        a: "The delivery fee depends on your order and address; our team confirms it with you before delivery.",
       },
       {
         q: "What foodstuff can I order?",
@@ -137,7 +135,7 @@ export const GUIDES: Guide[] = [
         a: "Yes. Tap the WhatsApp button, send your list, and we'll confirm prices and delivery.",
       },
     ],
-    related: ["rice-price-port-harcourt", "foodstuff-supplier-uyo"],
+    related: ["rice-price-port-harcourt", "foodstuff-supplier-port-harcourt"],
     card: {
       eyebrow: "Same-day delivery",
       title: "Foodstuff delivery in PH",
@@ -146,14 +144,14 @@ export const GUIDES: Guide[] = [
     },
   },
   {
-    slug: "foodstuff-supplier-uyo",
-    title: "Foodstuff Supplier in Uyo — Bulk Prices, Next-Day Delivery | CeedMart",
+    slug: "foodstuff-supplier-port-harcourt",
+    title: "Foodstuff Supplier in Port Harcourt — Bulk Prices | CeedMart",
     description:
-      "A foodstuff supplier for homes, restaurants and caterers in Uyo: rice, garri, beans, fish and more at bulk prices. Next-day delivery, free over ₦30,000.",
-    h1: "Foodstuff supplier in Uyo",
+      "A foodstuff supplier for homes, restaurants, caterers and offices in Port Harcourt: rice, garri, beans, fish and more at bulk prices, with same-day delivery.",
+    h1: "Foodstuff supplier in Port Harcourt",
     intro: [
-      "CeedMart supplies foodstuff in bulk to homes, restaurants, caterers and offices in Uyo. Order rice, garri, beans, semovita, fish, crayfish and more online, and we deliver the next day.",
-      `The more you buy, the less you pay per unit, and delivery is free on orders over ${FREE}.`,
+      "CeedMart supplies foodstuff in bulk to homes, restaurants, caterers and offices in Port Harcourt. Order rice, garri, beans, semovita, fish, crayfish and more online, and we deliver the same day.",
+      "The more you buy, the less you pay per unit, so restocking a kitchen or a store in one order costs less.",
     ],
     categories: ["grains-staples", "proteins-seafood", "oils-condiments", "soups-spices"],
     tableHeading: "Foodstuff prices today",
@@ -161,19 +159,15 @@ export const GUIDES: Guide[] = [
     priceNote: FOOD_PRICE_NOTE,
     shopHref: "/store/wholefoods",
     shopLabel: "Shop all whole foods",
-    whatsappText: "Hello CeedMart, I'd like to order foodstuff for delivery in Uyo.",
+    whatsappText: "Hello CeedMart, I'd like to order foodstuff in bulk for delivery in Port Harcourt.",
     faqs: (s) => [
       {
-        q: "Do you deliver foodstuff to Uyo?",
-        a: "Yes. We deliver across Uyo, usually the next day.",
-      },
-      {
-        q: "Do you supply restaurants and caterers?",
+        q: "Do you supply restaurants and caterers in Port Harcourt?",
         a: "Yes. Bulk packs are priced lower per unit, and you can order everything in one delivery.",
       },
       {
-        q: "How much is delivery to Uyo?",
-        a: `Free on orders over ${FREE}. Below that, the fee is shown at checkout before you pay.`,
+        q: "How fast do you deliver in Port Harcourt?",
+        a: "Same-day delivery is available in Port Harcourt. The delivery fee, if any, is shown at checkout before you pay.",
       },
       {
         q: "What can I order?",
@@ -186,8 +180,8 @@ export const GUIDES: Guide[] = [
     ],
     related: ["foodstuff-delivery-port-harcourt", "rice-price-port-harcourt"],
     card: {
-      eyebrow: "Next-day delivery",
-      title: "Foodstuff supplier in Uyo",
+      eyebrow: "Bulk supply",
+      title: "Foodstuff supplier in PH",
       blurb: "Bulk prices for homes, restaurants and caterers.",
       tone: "food",
     },
@@ -224,7 +218,7 @@ export const GUIDES: Guide[] = [
       },
       {
         q: "Where do you deliver?",
-        a: `We deliver in Port Harcourt, Uyo and Lagos, free on orders over ${FREE}.`,
+        a: "We deliver in Port Harcourt, Uyo and Lagos.",
       },
     ],
     related: ["solar-system-price-nigeria"],
@@ -276,3 +270,9 @@ export const GUIDES: Guide[] = [
 ]
 
 export const getGuide = (slug: string) => GUIDES.find((g) => g.slug === slug)
+
+/** Guides that moved: old slug → new slug, answered with a permanent redirect. */
+export const MOVED_GUIDES: Record<string, string> = {
+  // Re-aimed at Port Harcourt (2026-12-15); the Uyo URL had been submitted to Google.
+  "foodstuff-supplier-uyo": "foodstuff-supplier-port-harcourt",
+}

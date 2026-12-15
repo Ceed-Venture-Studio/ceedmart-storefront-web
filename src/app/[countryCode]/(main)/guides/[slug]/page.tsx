@@ -1,5 +1,5 @@
 import { Metadata } from "next"
-import { notFound } from "next/navigation"
+import { notFound, permanentRedirect } from "next/navigation"
 
 import { listCategories } from "@lib/data/categories"
 import { listProducts } from "@lib/data/products"
@@ -11,7 +11,7 @@ import { SUPPORT_WHATSAPP_NUMBER } from "@lib/data/delivery-locations"
 import { jsonLdString, variantInStock, variantPrice } from "@lib/analytics/product-seo"
 import { SITE_URL } from "@lib/analytics/config"
 import { canonical } from "@lib/seo/copy"
-import { GUIDES, getGuide, naira, type GuideStats } from "@lib/seo/landing-pages"
+import { GUIDES, MOVED_GUIDES, getGuide, naira, type GuideStats } from "@lib/seo/landing-pages"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import ProductCard from "@modules/products/components/product-card"
 
@@ -21,12 +21,19 @@ export const revalidate = 3600
 
 type Props = { params: Promise<{ countryCode: string; slug: string }> }
 
+/** A guide that moved answers with a permanent redirect to its new address. */
+function redirectIfMoved(countryCode: string, slug: string) {
+  const to = MOVED_GUIDES[slug]
+  if (to) permanentRedirect(`/${countryCode}/guides/${to}`)
+}
+
 export function generateStaticParams() {
   return GUIDES.map((g) => ({ countryCode: "ng", slug: g.slug }))
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { slug, countryCode } = await props.params
+  redirectIfMoved(countryCode, slug)
   const g = getGuide(slug)
   if (!g) notFound()
   return {
@@ -67,6 +74,7 @@ function variantName(product: string, variant: string | null | undefined, count:
 
 export default async function GuidePage(props: Props) {
   const { slug, countryCode } = await props.params
+  redirectIfMoved(countryCode, slug)
   const g = getGuide(slug)
   if (!g) notFound()
 
