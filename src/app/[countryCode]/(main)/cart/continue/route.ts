@@ -12,22 +12,29 @@ import { setCartId } from "@lib/data/cookies"
  *
  * An unknown or already-paid cart leaves the shopper's own cart alone and
  * just shows the cart page.
+ *
+ * The redirect is relative on purpose. Behind Cloud Run, req.nextUrl.origin
+ * is the address the server binds to (https://0.0.0.0:8000), not the one the
+ * shopper typed, so an absolute redirect built from it sent every "Pay now"
+ * link from WhatsApp and the app to a dead address. A relative Location keeps
+ * the browser on whichever host it came in on.
  */
 export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ countryCode: string }> }
 ) {
   const { countryCode } = await params
-  const cartPage = new URL(`/${countryCode}/cart`, req.nextUrl.origin)
+  const toCart = () =>
+    new NextResponse(null, { status: 307, headers: { Location: `/${countryCode}/cart` } })
   const id = req.nextUrl.searchParams.get("cart") ?? ""
 
   if (!/^cart_[A-Za-z0-9]{10,40}$/.test(id)) {
-    return NextResponse.redirect(cartPage)
+    return toCart()
   }
 
   const cart = await retrieveCart(id, "id,completed_at").catch(() => null)
   if (cart && !(cart as { completed_at?: string | null }).completed_at) {
     await setCartId(cart.id)
   }
-  return NextResponse.redirect(cartPage)
+  return toCart()
 }
